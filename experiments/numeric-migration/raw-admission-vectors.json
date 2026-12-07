@@ -1,0 +1,236 @@
+[
+  {
+    "id": "A01-zero",
+    "raw": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":0}",
+    "canonical": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":0}"
+  },
+  {
+    "id": "A02-false",
+    "raw": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":false}",
+    "canonical": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":false}"
+  },
+  {
+    "id": "A03-negative-zero",
+    "raw": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":-0}",
+    "canonical": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":0}"
+  },
+  {
+    "id": "A04-negative-zero-fraction",
+    "raw": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":-0.0}",
+    "canonical": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":0}"
+  },
+  {
+    "id": "A05-whitespace-and-order",
+    "raw": " \t{\"Value\":0, \"CanonicalizationProfile\":\"verasnap-numeric-lab/1\"}\r\n",
+    "canonical": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":0}"
+  },
+  {
+    "id": "A06-escaped-member-name",
+    "raw": "{\"\\u0043anonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":0}",
+    "canonical": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":0}"
+  },
+  {
+    "id": "A07-nested-order",
+    "raw": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":{\"z\":1,\"a\":false}}",
+    "canonical": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":{\"a\":false,\"z\":1}}"
+  },
+  {
+    "id": "A08-ascii-escapes",
+    "raw": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":\"\\u0041\\/\\\"\\\\\"}",
+    "canonical": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":\"A/\\\"\\\\\"}"
+  },
+  {
+    "id": "A09-exact-integer",
+    "raw": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":9007199254740992}",
+    "canonical": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":9007199254740992}"
+  },
+  {
+    "id": "A10-exact-large-integer",
+    "raw": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":99999999999999991611392}",
+    "canonical": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":1e+23}"
+  },
+  {
+    "id": "A11-rounded-fraction-token",
+    "raw": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":9007199254740993.0}",
+    "canonical": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":9007199254740992}"
+  },
+  {
+    "id": "A12-underflow-token",
+    "raw": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":1e-400}",
+    "canonical": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":0}"
+  },
+  {
+    "id": "A13-decimal-threshold",
+    "raw": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":1e-6}",
+    "canonical": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":0.000001}"
+  },
+  {
+    "id": "A14-exponent-threshold",
+    "raw": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":0.0000001}",
+    "canonical": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":1e-7}"
+  },
+  {
+    "id": "A15-nested-types",
+    "raw": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":[0,1,false,true,null]}",
+    "canonical": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":[0,1,false,true,null]}"
+  },
+  {
+    "id": "A16-depth-16",
+    "raw": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":[[[[[[[[[[[[[[[0]]]]]]]]]]]]]]]}",
+    "canonical": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":[[[[[[[[[[[[[[[0]]]]]]]]]]]]]]]}"
+  },
+  {
+    "id": "A17-nodes-256",
+    "raw": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}",
+    "canonical": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}"
+  },
+  {
+    "id": "A18-bytes-16384",
+    "raw": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":0}",
+    "canonical": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":0}",
+    "trailingSpaces": 16322
+  },
+  {
+    "id": "R01-duplicate-top",
+    "raw": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":0,\"Value\":false}",
+    "canonical": null
+  },
+  {
+    "id": "R02-duplicate-escaped-nested",
+    "raw": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":{\"x\":1,\"\\u0078\":2}}",
+    "canonical": null
+  },
+  {
+    "id": "R03-duplicate-escaped-profile",
+    "raw": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"\\u0043anonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":0}",
+    "canonical": null
+  },
+  {
+    "id": "R04-missing-profile",
+    "raw": "{\"Value\":0}",
+    "canonical": null
+  },
+  {
+    "id": "R05-unknown-profile",
+    "raw": "{\"CanonicalizationProfile\":\"unknown\",\"Value\":0}",
+    "canonical": null
+  },
+  {
+    "id": "R06-nonstring-profile",
+    "raw": "{\"CanonicalizationProfile\":1,\"Value\":0}",
+    "canonical": null
+  },
+  {
+    "id": "R07-caller-pin-mismatch",
+    "raw": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":0}",
+    "canonical": null,
+    "expectedProfile": "legacy"
+  },
+  {
+    "id": "R08-inexact-integer",
+    "raw": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":9007199254740993}",
+    "canonical": null
+  },
+  {
+    "id": "R09-inexact-large-integer",
+    "raw": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":100000000000000000000000}",
+    "canonical": null
+  },
+  {
+    "id": "R10-overflow",
+    "raw": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":1e400}",
+    "canonical": null
+  },
+  {
+    "id": "R11-nan",
+    "raw": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":NaN}",
+    "canonical": null
+  },
+  {
+    "id": "R12-control-escapes",
+    "raw": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":\"\\r\\n\"}",
+    "canonical": null
+  },
+  {
+    "id": "R13-nonascii",
+    "raw": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":\"é\"}",
+    "canonical": null
+  },
+  {
+    "id": "R14-lone-surrogate",
+    "raw": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":\"\\ud800\"}",
+    "canonical": null
+  },
+  {
+    "id": "R15-malformed-escape",
+    "raw": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":\"\\u00xz\"}",
+    "canonical": null
+  },
+  {
+    "id": "R16-leading-zero",
+    "raw": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":01}",
+    "canonical": null
+  },
+  {
+    "id": "R17-object-trailing-comma",
+    "raw": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":0,}",
+    "canonical": null
+  },
+  {
+    "id": "R18-array-trailing-comma",
+    "raw": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":[0,]}",
+    "canonical": null
+  },
+  {
+    "id": "R19-second-document",
+    "raw": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":0}{}",
+    "canonical": null
+  },
+  {
+    "id": "R20-reserved-hash",
+    "raw": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":0,\"EventHash\":\"x\"}",
+    "canonical": null
+  },
+  {
+    "id": "R21-reserved-signature",
+    "raw": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":0,\"Signature\":\"x\"}",
+    "canonical": null
+  },
+  {
+    "id": "R22-depth-17",
+    "raw": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":[[[[[[[[[[[[[[[[0]]]]]]]]]]]]]]]]}",
+    "canonical": null
+  },
+  {
+    "id": "R23-nodes-257",
+    "raw": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}",
+    "canonical": null
+  },
+  {
+    "id": "R24-bytes-16385",
+    "raw": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":0}",
+    "canonical": null,
+    "trailingSpaces": 16323
+  },
+  {
+    "id": "R25-utf8-bom",
+    "raw": "﻿{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":0}",
+    "canonical": null
+  },
+  {
+    "id": "R26-invalid-utf8",
+    "raw": null,
+    "canonical": null,
+    "rawHex": "ff"
+  },
+  {
+    "id": "R27-incomplete-exponent",
+    "raw": "{\"CanonicalizationProfile\":\"verasnap-numeric-lab/1\",\"Value\":1e+}",
+    "canonical": null
+  },
+  {
+    "id": "R28-nonobject",
+    "raw": "[]",
+    "canonical": null
+  }
+]

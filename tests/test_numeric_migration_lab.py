@@ -127,3 +127,25 @@ def test_fixed_cross_runtime_signature():
                       hashlib.sha256(body).digest()):
             with pytest.raises(InvalidSignature):
                 public.verify(sig, wrong, alg)
+
+
+# One shared, immutable raw-byte matrix; expected canonical bytes are stated
+# independently of the candidate under test. Each row is a separate pytest case.
+import json as _json
+_RAW_VECTORS = _json.loads((Path(__file__).resolve().parents[1] /
+                           "experiments/numeric-migration/raw-admission-vectors.json").read_text(encoding="utf-8"))
+
+
+@pytest.mark.parametrize("vector", _RAW_VECTORS, ids=[v["id"] for v in _RAW_VECTORS])
+def test_shared_raw_admission_vector(vector):
+    raw = (bytes.fromhex(vector["rawHex"]) if "rawHex" in vector else
+           vector["raw"].encode("utf-8"))
+    raw += b" " * vector.get("trailingSpaces", 0)
+    pin = vector.get("expectedProfile", lab.PROFILE)
+    if vector["canonical"] is None:
+        with pytest.raises(lab.LabError):
+            lab.admit_and_preimage(raw, expected_profile=pin)
+    else:
+        expected = lab.DOMAIN + vector["canonical"].encode("ascii")
+        assert lab.admit_and_preimage(raw, expected_profile=pin) == expected
+        assert lab.digest(raw, expected_profile=pin) == hashlib.sha256(expected).digest()
