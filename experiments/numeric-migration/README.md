@@ -14,3 +14,9 @@ Reproduction from repository root:
 - `node experiments/numeric-migration/oracle.cjs` (optional independent reproduction of the numeric corpus)
 
 Remaining gates: production proof-format selection and trusted minimum policy, strict Unicode and raw admission contract across platforms, historical evidence handling, full-format vectors, Android parity and independent reproduction. Do not merge or release merely because these tests pass.
+
+## Fixed signed-byte exchange (follow-up)
+
+The [earlier SDK run](https://github.com/veritaschain/verasnap-verify-sdk/actions/runs/47745851644) at `2f0d8712e1ff7b8a6fc0b6bc070da8554d0a6032` recorded 223 passing tests on each of Python 3.10, 3.12 and 3.13. It predates the fixed-signature follow-up.
+
+`fixed-signature.json` is a synthetic fixture generated locally with an ephemeral P-256 key using Python cryptography. Only the public point, exact body bytes, digest and signature (DER and raw P1363 encodings) are retained. The Python test and Node.js oracle must accept both encodings for the exact lab preimage and reject both for the changed type, legacy projection and omitted domain. They do not test real capture claims or trust enrollment. Node.js CI now reruns the existing numerical oracle and this fixed-byte oracle. No SDK production path, dependency or existing fixture has been changed. Fresh CI is required for this revision.

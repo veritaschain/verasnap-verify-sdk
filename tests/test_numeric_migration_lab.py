@@ -100,3 +100,30 @@ def test_no_outer_selector_fallback():
     assert lab.admit_and_preimage(ZERO, expected_profile=lab.PROFILE) == lab.DOMAIN + ZERO
     assert lab.digest(b'{"Value":-0.0,"CanonicalizationProfile":"verasnap-numeric-lab/1"}',
                       expected_profile=lab.PROFILE) == lab.digest(ZERO, expected_profile=lab.PROFILE)
+
+
+def test_fixed_cross_runtime_signature():
+    import json
+    v = json.loads((Path(__file__).resolve().parents[1] /
+                    "experiments/numeric-migration/fixed-signature.json").read_text())
+    assert v["profile"] == lab.PROFILE
+    body = bytes.fromhex(v["body_utf8_hex"])
+    assert body == ZERO
+    digest = lab.digest(body, expected_profile=v["profile"])
+    assert digest.hex() == v["digest_sha256"]
+    public = ec.EllipticCurvePublicKey.from_encoded_point(
+        ec.SECP256R1(), bytes.fromhex(v["public_key_x963"]))
+    der = bytes.fromhex(v["signature_der"])
+    raw = bytes.fromhex(v["signature_p1363"])
+    assert len(raw) == 64
+    r, s = utils.decode_dss_signature(der)
+    assert r.to_bytes(32, "big") + s.to_bytes(32, "big") == raw
+    alg = ec.ECDSA(utils.Prehashed(hashes.SHA256()))
+    for sig in (der, utils.encode_dss_signature(
+            int.from_bytes(raw[:32], "big"), int.from_bytes(raw[32:], "big"))):
+        public.verify(sig, digest, alg)
+        for wrong in (lab.digest(FALSE, expected_profile=lab.PROFILE),
+                      hashlib.sha256(jcs.canonicalize({"Value": 0})).digest(),
+                      hashlib.sha256(body).digest()):
+            with pytest.raises(InvalidSignature):
+                public.verify(sig, wrong, alg)
